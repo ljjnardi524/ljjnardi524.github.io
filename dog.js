@@ -215,10 +215,17 @@
   }
 
   // Back leg: hip, stifle pointing forward, hock pointing back, then the paw.
-  function backLeg(root, f, w) {
+  // The thigh is a solid shape from the flank and the point of the rump down to the stifle.
+  function backLeg(root, f, w, rump, flank) {
     const p = lean(f.k >= 0 ? 0.15 + 0.6 * Math.sin(Math.PI * f.k) : 0.15, 7);
-    const [stifle, hock] = ik(root, { x: f.x - p.x, y: f.y - p.y }, 10.5, 10, -1);
-    limb(root, stifle, 10 * w, 6 * w);
+    const [stifle, hock] = ik(root, { x: f.x - p.x, y: f.y - p.y }, 11, 11, -1);
+    ctx.beginPath();
+    ctx.moveTo(flank.x, flank.y);
+    ctx.quadraticCurveTo(stifle.x + 4 * w, (flank.y + stifle.y) / 2, stifle.x + 2.5 * w, stifle.y);
+    ctx.lineTo(stifle.x - 2.5 * w, stifle.y + 1.5 * w);
+    ctx.quadraticCurveTo(rump.x - 1.5, (rump.y + stifle.y) / 2 + 2, rump.x, rump.y);
+    ctx.closePath();
+    ctx.fill();
     limb(stifle, hock, 5 * w, 3.6 * w);
     const end = { x: hock.x + p.x, y: hock.y + p.y };
     limb(hock, end, 3.6 * w, 3 * w);
@@ -233,9 +240,9 @@
     ctx.bezierCurveTo(18, -10, 23, -4, 22, 2);
     ctx.bezierCurveTo(21, 8, 16, 11, 9, 11);
     ctx.bezierCurveTo(3, 11, -2, 5, -7, 4);
-    ctx.bezierCurveTo(-10, 4, -12, 8, -16, 8);
-    ctx.bezierCurveTo(-22, 8, -25, 2, -23, -4);
-    ctx.quadraticCurveTo(-22.5, -7, -20, -8);
+    ctx.bezierCurveTo(-12, 3, -18, 3, -21, 1);
+    ctx.bezierCurveTo(-23.5, 0, -24, -3, -23, -5);
+    ctx.quadraticCurveTo(-22, -7.5, -20, -8);
   }
 
   function drawDog(d, now, c) {
@@ -260,6 +267,8 @@
     const local = D.inverse().multiply(B);
     const shoulder = local.transformPoint(new DOMPoint(15, 0));
     const hip = local.transformPoint(new DOMPoint(-14, -1));
+    const rump = local.transformPoint(new DOMPoint(-23.3, -1.5));
+    const flank = local.transformPoint(new DOMPoint(-8, 2));
 
     // feet: planted while on the ground (k = -1), then lifted and swung forward (k = 0..1)
     const lift = (1.5 + 6 * r) * Math.min(1, Math.abs(d.v) / 0.03);
@@ -282,7 +291,7 @@
     // far legs, in the darker shade, a step out of sync with the near ones
     ctx.setTransform(base.multiply(D));
     ctx.fillStyle = c.dark;
-    backLeg({ x: hip.x + 3, y: hip.y }, foot(0.18, hip.x + 1), 0.85);
+    backLeg({ x: hip.x + 3, y: hip.y }, foot(0.18, hip.x - 2), 0.85, { x: rump.x + 3, y: rump.y }, { x: flank.x + 3, y: flank.y });
     frontLeg({ x: shoulder.x + 3, y: shoulder.y }, foot(0.68, shoulder.x + 2), 0.85);
 
     // tail: streams out behind at a run, wags high when pleased
@@ -307,13 +316,11 @@
     ctx.beginPath(); ctx.ellipse(20, 4, 5, 8, 0.2, 0, TAU); ctx.fill();
     ctx.restore();
 
-    // near legs, then the haunch over the top of the back leg
+    // near legs
     ctx.setTransform(base.multiply(D));
     ctx.fillStyle = c.coat;
-    backLeg(hip, foot(0, hip.x - 3), 1);
+    backLeg(hip, foot(0, hip.x - 5), 1, rump, flank);
     frontLeg(shoulder, foot(0.5, shoulder.x - 1), 1);
-    ctx.setTransform(base.multiply(B));
-    ctx.beginPath(); ctx.ellipse(-15, -1, 8.5, 8.3, -0.2, 0, TAU); ctx.fill();
 
     // head
     ctx.setTransform(base.multiply(Hd));

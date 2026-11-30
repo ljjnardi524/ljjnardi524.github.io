@@ -60,7 +60,8 @@
       <a href="https://www.instagram.com/livia.a.r.t/">Instagram</a>.
     </p>
   </div>
-  <iframe class="instagram" src="https://www.instagram.com/livia.a.r.t/embed" title="Livia's art on Instagram" loading="lazy"></iframe>
+  <div id="art" class="art"></div>
+  <p class="follow"><a href="https://www.instagram.com/livia.a.r.t/">More on Instagram, @livia.a.r.t</a></p>
 
   <h2>Music</h2>
   <div class="prose">
@@ -92,5 +93,16 @@
 
   <footer>More photos on the <a href="travel.html">travel</a> page.</footer>
 </main>
+<script src="lightbox.js"></script>
+<script>
+  document.getElementById("art").innerHTML = photoGrid([
+    ["art/0", "The Colosseum"],
+    ["art/1", "Paris, in acrylic"],
+    ["art/2", "A fish, in colored pencil"],
+    ["art/3", "Lily of the valley, from my bullet journal"],
+    ["art/4", "A habit tracker with Santorini, from my bullet journal"],
+    ["art/5", "An August spread, from my bullet journal"],
+  ]);
+</script>
 </body>
 </html>
