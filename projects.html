@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Livia Nardi</title>
+  <meta name="description" content="Engineering and animation projects: Formula SAE chassis, FEA, CAD, and a 3D animated short.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="hobbies.html">Hobbies</a>
+    <a href="travel.html">Travel</a>
+  </nav>
+
+  <div class="prose">
+    <h1>Projects</h1>
+    <p>
+      Engineering and animation work from Berkeley, from the frame of a race car
+      to a one-minute animated short.
+    </p>
+  </div>
+
+  <article class="project" id="chassis">
+    <div class="project-meta">
+      <h3>Formula SAE chassis</h3>
+      <p class="meta">
+        Berkeley Formula Racing<br>
+        Chassis technical member<br>
+        September 2025 – now
+      </p>
+      <p class="tools">ANSYS · SolidWorks · PDM · welding</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Berkeley Formula Racing designs, builds, and races a formula-style car for
+        the Formula SAE competition. On the chassis subteam I work on the car's
+        frame, from analysis through manufacturing. The 2026 car placed 10th overall
+        at FSAE.
+      </p>
+      <ul class="points">
+        <li>
+          <b>Torsional stiffness.</b> Ran FEA on the chassis in ANSYS and validated
+          the results with physical testing, so Vehicle Dynamics could accurately
+          predict lateral load transfer distribution and keep it in the 0.25–0.50 range.
+        </li>
+        <li>
+          <b>Assembly jigs.</b> Developed jigs for accurately assembling the chassis's
+          structural components, which let the chassis be welded 30% faster, about
+          a month sooner.
+        </li>
+        <li>
+          <b>Design reviews and testing.</b> Worked on improving reliability and
+          maximizing the frame's torsional stiffness-to-weight ratio, using
+          SolidWorks and PDM to modify designs and coordinate with other subteams.
+        </li>
+        <li>
+          <b>Manufacturing.</b> Diagnose problems that come up on the shop floor,
+          like faulty jigs, missing parts, or unexpected tolerances, and work out
+          fixes on the spot so the build keeps moving.
+        </li>
+        <li>
+          <b>Onboarding.</b> Wrote the chassis subteam's orientation presentation,
+          setting clear expectations and workflow for new members.
+        </li>
+      </ul>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <article class="project" id="deep-blue-depths">
+    <div class="project-meta">
+      <h3><i>Deep Blue Depths</i></h3>
+      <p class="meta">
+        Undergraduate Graphics Group, UC Berkeley<br>
+        Director
+      </p>
+      <p class="tools">Autodesk Maya</p>
+    </div>
+    <div class="project-body">
+      <p>
+        A one-minute 3D animated short, made by a team of four.
+      </p>
+      <ul class="points">
+        <li>
+          <b>Pitch.</b> Created the storyboard and pitched it to a group of 20+,
+          making the case for the film and for my ability to lead a cohesive team.
+        </li>
+        <li>
+          <b>Production.</b> Led the team through modeling, shading, rigging,
+          lighting, and animation.
+        </li>
+        <li>
+          <b>Direction.</b> Assigned tasks to minimize overlap, and checked in and
+          documented progress along the way to keep the animation moving efficiently.
+        </li>
+      </ul>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <article class="project" id="engine-bay">
+    <div class="project-meta">
+      <h3>Engine bay design and FEA</h3>
+      <p class="meta">
+        Engineering project<br>
+        August 2025
+      </p>
+      <p class="tools">Fusion 360 · FEA</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Engine bay concepts designed around real packaging and mounting
+        constraints, then refined with finite element analysis.
+      </p>
+      <ul class="points">
+        <li>
+          <b>Concepts.</b> Modeled engine bay concepts in Fusion 360 based on
+          packaging and mounting constraints.
+        </li>
+        <li>
+          <b>Analysis.</b> Evaluated structural performance under different loading
+          scenarios, against a target factor of safety of 4.
+        </li>
+        <li>
+          <b>Iteration.</b> Refined the geometry to improve stiffness-to-weight
+          ratio and manufacturability.
+        </li>
+      </ul>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <article class="project" id="cad-assemblies">
+    <div class="project-meta">
+      <h3>Parametric mechanical assemblies</h3>
+      <p class="meta">
+        UC Berkeley<br>
+        January – May 2026
+      </p>
+      <p class="tools">SolidWorks</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Parametric SolidWorks assemblies of real mechanisms, like a vise and a
+        trombone.
+      </p>
+      <ul class="points">
+        <li>
+          <b>Assemblies.</b> Modeled assemblies of 5+ parts from dimensional
+          constraints and mating relationships.
+        </li>
+        <li>
+          <b>Drawings.</b> Produced detailed technical drawings with tolerances and
+          manufacturing specifications.
+        </li>
+      </ul>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <footer>More about me on the <a href="index.html">home</a> page.</footer>
+</main>
+<script src="lightbox.js"></script>
+<script>
+  // Photos for each project, as [path inside photos/ without .jpg, caption].
+  // Each needs a full-size .jpg and a small _t.jpg thumbnail, e.g. photos/projects/chassis-0.jpg and chassis-0_t.jpg.
+  const MEDIA = {
+    "chassis": [],
+    "deep-blue-depths": [],
+    "engine-bay": [],
+    "cad-assemblies": [],
+  };
+  for (const [id, photos] of Object.entries(MEDIA)) {
+    if (photos.length) document.querySelector(`#${id} .media`).innerHTML = photoGrid(photos);
+  }
+</script>
+</body>
+</html>
