@@ -145,6 +145,9 @@ footer {
 .pair figure { margin: 0; }
 .pair img, .pair iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 3px; }
 .pair img { object-fit: cover; object-position: 50% 62%; }
+/* portrait photo beside a 16:9 video; 1fr / 2.37fr makes their heights match */
+@media (min-width: 700px) { .pair.piano { grid-template-columns: minmax(0, 1fr) minmax(0, 2.37fr); } }
+.pair.piano img { aspect-ratio: 3 / 4; object-position: 50% 50%; }
 .art .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 60rem; }
 .follow { font-size: 0.95rem; color: var(--muted); margin: 0.75rem 0 0; }
 
