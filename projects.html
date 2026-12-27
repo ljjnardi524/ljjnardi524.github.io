@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects · Livia Nardi</title>
-  <meta name="description" content="Engineering and animation projects: Formula SAE chassis, FEA, CAD, and a 3D animated short.">
+  <title>Engineering Projects · Livia Nardi</title>
+  <meta name="description" content="Engineering projects: Formula SAE chassis manufacturing, FEA, and CAD.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <nav>
     <a href="index.html">Home</a>
-    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="projects.html" aria-current="page">Engineering Projects</a>
+    <a href="art.html">Art Projects</a>
     <a href="hobbies.html">Hobbies</a>
     <a href="travel.html">Travel</a>
   </nav>
 
   <div class="prose">
-    <h1>Projects</h1>
+    <h1>Engineering Projects</h1>
     <p>
-      Engineering and animation work from Berkeley, from the frame of a race car
-      to a one-minute animated short.
+      Engineering work from Berkeley, mostly on the frame of a race car.
     </p>
   </div>
 
   <article class="project" id="chassis">
     <div class="project-meta">
-      <h3>Formula SAE chassis</h3>
+      <h3>Chassis Manufacturing</h3>
       <p class="meta">
         Berkeley Formula Racing<br>
         Chassis technical member<br>
@@ -67,7 +67,17 @@
           setting clear expectations and workflow for new members.
         </li>
       </ul>
-      <div class="media"></div>
+      <div class="welding">
+        <figure>
+          <img src="photos/projects/chassis-0.jpg" alt="Close-up of a finished weld joining a steel plate to a square tube" loading="lazy">
+          <figcaption>A finished weld.</figcaption>
+        </figure>
+        <figure>
+          <iframe src="https://www.youtube-nocookie.com/embed/iB90y_JZPHc" title="TIG welding, video by Livia Nardi" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          <figcaption>TIG welding.</figcaption>
+        </figure>
+      </div>
     </div>
   </article>
 
@@ -124,7 +134,10 @@
           technical design review for senior FSAE leads.
         </li>
       </ul>
-      <div class="media"></div>
+      <figure class="slides">
+        <iframe src="https://www.canva.com/design/DAGzT-VIc5k/3cr8infLDesBckfZWFwLTQ/view?embed" title="Engine bay design review presentation" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <figcaption>The design review presentation. <a href="https://www.canva.com/design/DAGzT-VIc5k/3cr8infLDesBckfZWFwLTQ/view">Open it in Canva</a></figcaption>
+      </figure>
     </div>
   </article>
 
@@ -191,55 +204,26 @@
     </div>
   </article>
 
-  <article class="project" id="deep-blue-depths">
-    <div class="project-meta">
-      <h3><i>Deep Blue Depths</i></h3>
-      <p class="meta">
-        Undergraduate Graphics Group, UC Berkeley<br>
-        Director
-      </p>
-      <p class="tools">Autodesk Maya</p>
-    </div>
-    <div class="project-body">
-      <p>
-        A one-minute 3D animated short, made by a team of four.
-      </p>
-      <ul class="points">
-        <li>
-          <b>Pitch.</b> Created the storyboard and pitched it to a group of 20+,
-          making the case for the film and for my ability to lead a cohesive team.
-        </li>
-        <li>
-          <b>Production.</b> Led the team through modeling, shading, rigging,
-          lighting, and animation.
-        </li>
-        <li>
-          <b>Direction.</b> Assigned tasks to minimize overlap, and checked in and
-          documented progress along the way to keep the animation moving efficiently.
-        </li>
-      </ul>
-      <div class="media"></div>
-    </div>
-  </article>
-
   <footer>More about me on the <a href="index.html">home</a> page.</footer>
 </main>
 <script src="lightbox.js"></script>
 <script>
   // Photos for each project, as [path inside photos/ without .jpg, caption].
-  // Each needs a full-size .jpg and a small _t.jpg thumbnail, e.g. photos/projects/chassis-0.jpg and chassis-0_t.jpg.
+  // Each needs a full-size .jpg and a small _t.jpg thumbnail, e.g. photos/projects/jigs-0.jpg and jigs-0_t.jpg.
   const MEDIA = {
-    "chassis": [],
     "jigs": [
       ["projects/jigs-0", "The jig layout in SolidWorks, with the frame on the fixture table"],
       ["projects/jigs-1", "3D-printed jigging tabs for the engine lower mounts"],
       ["projects/jigs-2", "The chassis on the fixture table, held in place by the jigs"],
       ["projects/jigs-3", "A tab clamped to the frame tubes"],
     ],
-    "engine-bay": [],
-    "firewall": [],
+    "firewall": [
+      ["projects/firewall-0", "The redesigned firewall in the updated frame"],
+      ["projects/firewall-1", "The top of the firewall, raised to meet the harness bar"],
+      ["projects/firewall-2", "The firewall and harness bar from another angle"],
+      ["projects/firewall-3", "Close-up of cutouts in the firewall CAD"],
+    ],
     "cad-assemblies": [],
-    "deep-blue-depths": [],
   };
   for (const [id, photos] of Object.entries(MEDIA)) {
     if (photos.length) document.querySelector(`#${id} .media`).innerHTML = photoGrid(photos);

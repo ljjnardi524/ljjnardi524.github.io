@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Art Projects · Livia Nardi</title>
+  <meta name="description" content="Art projects: a 3D animated short, painting, sculpture, and merch design.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="projects.html">Engineering Projects</a>
+    <a href="art.html" aria-current="page">Art Projects</a>
+    <a href="hobbies.html">Hobbies</a>
+    <a href="travel.html">Travel</a>
+  </nav>
+
+  <div class="prose">
+    <h1>Art Projects</h1>
+    <p>
+      Animation, painting, sculpture, and merch design.
+    </p>
+  </div>
+
+  <article class="project" id="deep-blue-depths">
+    <div class="project-meta">
+      <h3><i>Deep Blue Depths</i></h3>
+      <p class="meta">
+        Undergraduate Graphics Group, UC Berkeley<br>
+        Director
+      </p>
+      <p class="tools">Autodesk Maya</p>
+    </div>
+    <div class="project-body">
+      <p>
+        A one-minute 3D animated short, made by a team of four.
+      </p>
+      <ul class="points">
+        <li>
+          <b>Pitch.</b> Created the storyboard and pitched it to a group of 20+,
+          making the case for the film and for my ability to lead a cohesive team.
+        </li>
+        <li>
+          <b>Production.</b> Led the team through modeling, shading, rigging,
+          lighting, and animation.
+        </li>
+        <li>
+          <b>Direction.</b> Assigned tasks to minimize overlap, and checked in and
+          documented progress along the way to keep the animation moving efficiently.
+        </li>
+      </ul>
+      <figure class="slides">
+        <iframe src="https://drive.google.com/file/d/1eSMH8WRVdv7VhDBP6gaxq2ocKpxXExOF/preview" title="Deep Blue Depths, animated short" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
+        <figcaption>The full one-minute short.</figcaption>
+      </figure>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <article class="project" id="painting">
+    <div class="project-meta">
+      <h3>Painting</h3>
+      <p class="meta">Acrylic, oil, and watercolor</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Acrylic, oil, and watercolor on canvas, wearable denim, and stone, with
+        sights set on future large-scale murals. There are a few pieces on my
+        <a href="hobbies.html#art">hobbies</a> page.
+      </p>
+    </div>
+  </article>
+
+  <article class="project" id="sculpture">
+    <div class="project-meta">
+      <h3>Sculpture</h3>
+      <p class="meta">UC Berkeley</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Fabricated in cardboard, wood, plaster, and welded steel at UC Berkeley.
+        Featured works include a 7-foot cardboard moth, a 2-foot steel-frame plaster
+        sphere, abstract woodwork, and a carved plaster license plate honoring the
+        1916 women's rights movement.
+      </p>
+    </div>
+  </article>
+
+  <article class="project" id="overtones-merch">
+    <div class="project-meta">
+      <h3>A cappella merch</h3>
+      <p class="meta">California Golden Overtones</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Merch design for the California Golden Overtones, UC Berkeley's premier
+        all-female a cappella group.
+      </p>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <article class="project" id="fsae-merch">
+    <div class="project-meta">
+      <h3>FSAE merch</h3>
+      <p class="meta">Berkeley Formula Racing</p>
+    </div>
+    <div class="project-body">
+      <p>
+        A chassis subteam design for Berkeley Formula Racing, still in progress.
+      </p>
+      <div class="media"></div>
+    </div>
+  </article>
+
+  <footer>More about me on the <a href="index.html">home</a> page.</footer>
+</main>
+<script src="lightbox.js"></script>
+<script>
+  // Photos for each project, as [path inside photos/ without .jpg, caption].
+  // Each needs a full-size .jpg and a small _t.jpg thumbnail.
+  const MEDIA = {
+    "deep-blue-depths": [
+      ["projects/deep-blue-depths-0", "Deep Blue Depths receiving the Absealute Seanema award, Fall 2026"],
+    ],
+    "overtones-merch": [
+      ["projects/overtones-0", "The finished sweatshirts"],
+      ["projects/overtones-1", "The final design"],
+      ["projects/overtones-2", "The first draft"],
+    ],
+    "fsae-merch": [
+      ["projects/fsae-merch-0", "Chassis bears, a work in progress"],
+    ],
+  };
+  for (const [id, photos] of Object.entries(MEDIA)) {
+    if (photos.length) document.querySelector(`#${id} .media`).innerHTML = photoGrid(photos);
+  }
+</script>
+</body>
+</html>

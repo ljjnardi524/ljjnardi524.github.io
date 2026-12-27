@@ -66,7 +66,8 @@ main {
 
 nav {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   font-size: 0.95rem;
   margin-bottom: 2.5rem;
 }
@@ -173,6 +174,19 @@ ul.points b { font-weight: 600; }
   }
   .project-meta { position: sticky; top: 2rem; align-self: start; }
 }
+
+/* a photo beside a vertical video; the column ratio makes their heights match */
+.welding {
+  display: grid;
+  grid-template-columns: minmax(0, 1.534fr) minmax(0, 1fr);
+  gap: 12px;
+  margin: 1rem 0 0.5rem;
+}
+.welding figure { margin: 0; }
+.welding img { aspect-ratio: 1032 / 1196; object-fit: cover; }
+.welding iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; border-radius: 3px; background: var(--land); }
+/* embedded slideshows and widescreen videos */
+.slides iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 3px; background: var(--land); }
 
 /* photo grids */
 .grid {
